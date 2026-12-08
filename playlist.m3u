@@ -1,1 +1,13 @@
 
+
+#EXTM3U
+
+# Portugal
+#EXTINF:-1 tvg-name="RTP 1" group-title="Portugal",RTP 1
+https://stream.rtp.pt/liverepeater/smil:rtp1.smil/playlist.m3u8
+
+#EXTINF:-1 tvg-name="RTP 2" group-title="Portugal",RTP 2
+https://stream.rtp.pt/liverepeater/smil:rtp2.smil/playlist.m3u8
+
+#EXTINF:-1 tvg-name="RTP Memória" group-title="Portugal",RTP Memória
+https://stream.rtp.pt/liverepeater/smil:rtpmemoria.smil/playlist.m3u8
