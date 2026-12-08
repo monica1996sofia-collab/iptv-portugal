@@ -1,13 +1,26 @@
 
-
 #EXTM3U
 
-# Portugal
-#EXTINF:-1 tvg-name="RTP 1" group-title="Portugal",RTP 1
-https://stream.rtp.pt/liverepeater/smil:rtp1.smil/playlist.m3u8
+#EXTINF:-1 group-title="01 - PORTUGAL",Portugal - Todos os canais
+https://iptv-org.github.io/iptv/countries/pt.m3u
 
-#EXTINF:-1 tvg-name="RTP 2" group-title="Portugal",RTP 2
-https://stream.rtp.pt/liverepeater/smil:rtp2.smil/playlist.m3u8
+#EXTINF:-1 group-title="02 - ESPANHA",Espanha - Todos os canais
+https://iptv-org.github.io/iptv/countries/es.m3u
 
-#EXTINF:-1 tvg-name="RTP Memória" group-title="Portugal",RTP Memória
-https://stream.rtp.pt/liverepeater/smil:rtpmemoria.smil/playlist.m3u8
+#EXTINF:-1 group-title="03 - BRASIL",Brasil - Todos os canais
+https://iptv-org.github.io/iptv/countries/br.m3u
+
+#EXTINF:-1 group-title="04 - INFANTIL",Canais infantis
+https://iptv-org.github.io/iptv/categories/kids.m3u
+
+#EXTINF:-1 group-title="05 - ANIMAÇÃO",Desenhos animados
+https://iptv-org.github.io/iptv/categories/animation.m3u
+
+#EXTINF:-1 group-title="06 - DOCUMENTÁRIOS",Documentários
+https://iptv-org.github.io/iptv/categories/documentary.m3u
+
+#EXTINF:-1 group-title="07 - ENTRETENIMENTO",Entretenimento
+https://iptv-org.github.io/iptv/categories/entertainment.m3u
+
+#EXTINF:-1 group-title="08 - FILMES",Filmes
+https://iptv-org.github.io/iptv/categories/movies.m3u
