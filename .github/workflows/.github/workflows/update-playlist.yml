@@ -1,0 +1,104 @@
+
+name: Atualizar playlist IPTV
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+
+      - name: Criar playlist personalizada
+        run: |
+          python3 - <<'PY'
+          import urllib.request
+          from pathlib import Path
+
+          base = "https://iptv-org.github.io/iptv/"
+
+          sources = [
+              "countries/pt.m3u",
+              "countries/es.m3u",
+              "countries/br.m3u",
+              "categories/kids.m3u",
+              "categories/animation.m3u",
+              "categories/documentary.m3u",
+              "categories/science.m3u",
+              "categories/movies.m3u",
+              "categories/entertainment.m3u",
+          ]
+
+          entries = []
+          seen = set()
+
+          for source in sources:
+              try:
+                  request = urllib.request.Request(
+                      base + source,
+                      headers={"User-Agent": "Mozilla/5.0"}
+                  )
+                  data = urllib.request.urlopen(
+                      request, timeout=40
+                  ).read().decode("utf-8-sig")
+
+                  lines = data.splitlines()
+                  i = 0
+
+                  while i < len(lines):
+                      line = lines[i].strip()
+
+                      if line.startswith("#EXTINF:"):
+                          info = line
+                          i += 1
+
+                          while i < len(lines) and (
+                              not lines[i].strip()
+                              or lines[i].startswith("#")
+                          ):
+                              i += 1
+
+                          if i < len(lines):
+                              url = lines[i].strip()
+
+                              if url.startswith(("http://", "https://")):
+                                  if url not in seen:
+                                      seen.add(url)
+                                      entries.append(info + "\n" + url)
+
+                      i += 1
+
+                  print("Importado:", source)
+
+              except Exception as error:
+                  print("Erro em", source, error)
+
+          if not entries:
+              raise SystemExit("Nenhum canal foi importado.")
+
+          output = "#EXTM3U\n" + "\n".join(entries) + "\n"
+          Path("playlist.m3u").write_text(
+              output, encoding="utf-8"
+          )
+
+          print("Total de entradas:", len(entries))
+          PY
+
+      - name: Guardar playlist atualizada
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add playlist.m3u
+          git diff --cached --quiet || (
+            git commit -m "Atualizar playlist IPTV"
+            git push
+          )
+ 
